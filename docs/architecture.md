@@ -248,7 +248,7 @@ Check these when a stage starts.
 |---|---|
 | MicroTeX draws the formulas the course uses, clearly, on both systems. Passed on Linux in throwaway code; a Mac is left | 1 |
 | reflect-cpp and MicroTeX build on a Mac | 1 |
-| The schema step produces correct Python dataclasses, and C++ rejects a bad value coming back. Passed on Linux in throwaway code | 1 |
+| The schema step produces correct Python dataclasses, and C++ rejects a bad value coming back. Passed on Linux in `round_trip_test`; a Mac is left | 1 |
 | `latex2sympy2` reads the answers a learner really types | 4 |
 | SymPy loads inside the sandbox. It needs `ctypes`, which that Python reportedly lacks | 4 |
 | Token overhead of `claude` with our own prompt, no tools and no connectors is acceptable | 5 |

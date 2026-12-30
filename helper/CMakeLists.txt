@@ -22,3 +22,9 @@ add_helper_test(tests ${run} pytest -q)
 add_helper_test(types ${run} pyright)
 add_helper_test(lint ${run} ruff check)
 add_helper_test(format ${run} ruff format --check)
+
+# Sends records to a running helper and back.
+add_system_test(types round_trip_test)
+target_include_directories(round_trip_test PRIVATE ${PROJECT_SOURCE_DIR}/src/types/tests)
+target_compile_definitions(round_trip_test PRIVATE
+  UV="${UV}" REPOSITORY="${PROJECT_SOURCE_DIR}")

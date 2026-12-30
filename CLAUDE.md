@@ -6,7 +6,7 @@ You are developing the app described here, not acting as its tutor. "Tutor", "ch
 
 ## Status
 
-Stage 1 is under way: the build is set up, `types` is the only system so far, and the Python helper holds only its generated records. Work follows the stages in `docs/build-plan.md`. Do not scaffold or write app code for a stage until the user says to start it. Claude writes small, tested, explained steps; the user approves each before the next. Claude commits on the stage's branch without asking, at the points in the `commit` skill; only the user approves a merge into `main`.
+Stage 1 is under way: the build is set up, `types` is the only system so far, and the Python helper holds only its generated records and their JSON converter. Work follows the stages in `docs/build-plan.md`. Do not scaffold or write app code for a stage until the user says to start it. Claude writes small, tested, explained steps; the user approves each before the next. Claude commits on the stage's branch without asking, at the points in the `commit` skill; only the user approves a merge into `main`.
 
 Read `docs/architecture.md` before designing or writing code. It holds the systems, what each may use, flows, learning rules, libraries, reasons, and what is still open or unproven. Keep it current when a decision changes.
 
