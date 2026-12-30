@@ -1,0 +1,3 @@
+InheritParentConfig: true
+# A false alarm about shared_ptr inside reflect-cpp. LeakSanitizer finds no leak.
+Checks: '-clang-analyzer-cplusplus.NewDeleteLeaks'

@@ -14,7 +14,8 @@ The helper never calls a model, opens a database or picks what happens next. It 
 CMakeLists.txt, CMakePresets.json
 cmake/           add_system, which makes each system's library, and CPM.cmake
 src/<system>/     one CMake library per system, with its own include folder and tests
-helper/           Python project managed by uv
+helper/           Python project managed by uv, imported as `helper`, so that helper/math
+                  doesn't hide Python's own math module
   readers/  math/  sandbox/
   records/        generated from the C++ records, never edited
 tests/            checks on the build itself, such as forbidden links
@@ -142,7 +143,7 @@ The helper extracts passages. Pages with damaged formulas go to a vision model. 
 
 ### Changing a record
 
-Edit it in C++. The build writes its JSON schema, and `datamodel-code-generator` writes the Python version from that. The same schema tells a model what shape to answer in.
+Edit it in C++. The build writes one JSON schema for all records, and the `python_records` target runs `datamodel-code-generator` to write the Python version from that. The result is committed, and a test fails when it no longer matches the C++ records. The Python classes have the fields and types but not the limits, which C++ checks. The same schema tells a model what shape to answer in.
 
 ## Learning rules
 

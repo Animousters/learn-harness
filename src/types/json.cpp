@@ -66,6 +66,15 @@ template <> Problem broken_rule(const Settings& settings) {
   return {};
 }
 
+// Only here so that one schema covers every record.
+struct Records {
+  Attempt attempt;
+  Grade grade;
+  Settings settings;
+  HelperRequest helper_request;
+  HelperReply helper_reply;
+};
+
 } // namespace
 
 template <typename Record> Parsed<Record> from_json(std::string_view json) {
@@ -85,6 +94,8 @@ template <typename Record> std::string to_json(const Record& record) {
   }
   return rfl::json::write(record);
 }
+
+std::string records_schema() { return rfl::json::to_schema<Records>(rfl::json::pretty); }
 
 template Parsed<Attempt> from_json(std::string_view);
 template Parsed<Grade> from_json(std::string_view);

@@ -12,4 +12,5 @@ include(cmake/CPM.cmake)
 include(cmake/add_system.cmake)
 
 add_subdirectory(src/types)
+add_subdirectory(helper)
 add_subdirectory(tests)

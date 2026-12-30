@@ -12,3 +12,9 @@ add_system(types SOURCES json.cpp)
 target_link_libraries(types PRIVATE reflectcpp)
 
 add_system_test(types records_test)
+add_system_test(types schema_test)
+
+# Prints the schema that helper/CMakeLists.txt turns into the Python records.
+add_executable(write_schema tools/write_schema.cpp)
+target_link_libraries(write_schema PRIVATE types)
+strict_code(write_schema)

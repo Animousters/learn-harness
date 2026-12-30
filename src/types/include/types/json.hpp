@@ -20,4 +20,8 @@ template <typename Record> [[nodiscard]] Parsed<Record> from_json(std::string_vi
 // record is never saved or sent.
 template <typename Record> [[nodiscard]] std::string to_json(const Record& record);
 
+// JSON schema of every record, as one document. The Python records are
+// generated from it.
+[[nodiscard]] std::string records_schema();
+
 } // namespace types

@@ -1,0 +1,30 @@
+[project]
+name = "learn-harness-helper"
+description = "Exact math, file reading and untrusted code, for the C++ app"
+version = "0"
+requires-python = ">=3.12"
+dependencies = []
+
+[dependency-groups]
+dev = ["datamodel-code-generator", "pyright", "pytest", "ruff"]
+
+[tool.uv]
+package = false
+
+# Imported as `helper`, from the repository's top folder. Otherwise helper/math
+# would hide Python's own math module.
+[tool.pytest.ini_options]
+pythonpath = [".."]
+testpaths = ["tests"]
+
+[tool.pyright]
+extraPaths = [".."]
+typeCheckingMode = "strict"
+exclude = [".venv", "**/__pycache__"]
+
+[tool.ruff]
+line-length = 100
+extend-exclude = ["records"] # generated
+
+[tool.ruff.lint]
+select = ["B", "E", "F", "I", "RUF", "UP"]
