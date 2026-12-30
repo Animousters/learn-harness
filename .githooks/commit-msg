@@ -1,0 +1,72 @@
+#!/usr/bin/env bash
+# Checks a commit message: a short "area: what changed" first line and, when a
+# commit has several files, one "- path: what changed" line for each.
+# Turn on once per clone: git config core.hooksPath .githooks
+set -u
+
+# Folders of generated files, which may share one line: "- helper/records/: ..."
+generated="helper/records/"
+
+# Drop comments and anything below the scissors line of "git commit -v".
+message="$(sed '/^# -* >8 -*$/,$d' "$1" | git stripspace --strip-comments)"
+subject="${message%%$'\n'*}"
+
+# Merges and reverts describe other commits, not files.
+[ -f "$(git rev-parse --git-path MERGE_HEAD)" ] && exit 0
+case "$subject" in 'Revert "'*) exit 0 ;; esac
+
+problems=()
+
+[[ "$subject" =~ ^[a-z][a-z0-9_/-]*:\ .+ ]] ||
+  problems+=("The first line should look like \"area: what changed\".")
+[ "${#subject}" -le 72 ] ||
+  problems+=("The first line has ${#subject} characters; keep it to 72.")
+
+files=()
+while IFS= read -r -d '' file; do
+  files+=("$file")
+done < <(git diff --cached --name-only -z)
+
+mentioned() {
+  local line
+  while IFS= read -r line; do
+    case "$line" in "- $1: "?*) return 0 ;; esac
+  done <<<"$message"
+  return 1
+}
+
+staged() {
+  local file
+  for file in ${files[@]+"${files[@]}"}; do
+    case "$file" in "$1") return 0 ;; esac
+  done
+  return 1
+}
+
+if [ "${#files[@]}" -gt 1 ]; then
+  for file in "${files[@]}"; do
+    mentioned "$file" && continue
+    case "$file" in "$generated"*) mentioned "$generated" && continue ;; esac
+    problems+=("No line for: $file")
+  done
+fi
+
+# A line about a file that isn't in the commit usually means a forgotten "git add".
+# Files of the previous commit are allowed, because --amend only shows new changes.
+previous="$(git -c core.quotePath=false show --format= --name-only HEAD 2>/dev/null)"
+while IFS= read -r line; do
+  case "$line" in "- "*": "*) ;; *) continue ;; esac
+  path="${line#- }"
+  path="${path%%: *}"
+  [ -f "$path" ] || continue
+  staged "$path" && continue
+  grep -qxF -- "$path" <<<"$previous" && continue
+  problems+=("Described but not in this commit: $path")
+done <<<"$message"
+
+[ "${#problems[@]}" -eq 0 ] && exit 0
+{
+  echo "Commit refused:"
+  printf '  %s\n' "${problems[@]}"
+} >&2
+exit 1

@@ -20,10 +20,13 @@ Current stage: none started. **A stage starts only when the user says so.**
 
 Claude writes, the user reviews.
 
-1. The user says to start. Claude lists the steps first, and confirms any item under "Proposed, not yet decided" that the stage needs.
+1. The user says to start. Claude confirms any item under "Proposed, not yet decided" that the stage needs, lists the steps, then makes the stage's branch.
 2. Claude writes one small step with tests, and explains what it does and why.
-3. The user reviews and approves before the next step. Nothing is committed without approval.
-4. The stage closes when its "Done when" is shown to the user, not just reported.
+3. Claude commits each finished, tested change on the stage's branch without asking.
+4. The user reviews and approves the step before the next one. Fixes become new commits.
+5. The stage closes when its "Done when" is shown to the user, not just reported. The user then approves the merge into `main`.
+
+Each stage has one branch, such as `stage-2`. Stages 4 and 6 also use a branch per part, such as `stage-6-checker`, merged into the stage's branch one after another. The `commit` skill has the full rules.
 
 ## Accepted trade-off
 
