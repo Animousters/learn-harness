@@ -169,6 +169,7 @@ All numbers are starting guesses. They live in one settings record so they can c
 | Python helper, separate process | SymPy and the LaTeX reader have no good C++ equivalent. A stuck calculation or broken file can be stopped without harming the app | Two languages, two builds, two test setups |
 | JSON lines over standard input/output | Simple, same on both systems, easy to log and test | Page images must be passed as files |
 | Records defined once, in C++ | A second hand-written copy would drift | A generation step in the build |
+| A grade is its own record, apart from the attempt | An answer can wait for a grade, and a disputed grade gets a new one while the old one stays | Finding an attempt's current grade takes a lookup |
 | Our own converter from JSON to the Python records | Plain dataclasses can't check JSON, and the job is small | We maintain it |
 | One library per system | Boundaries are enforced by the build, not by discipline | More build files |
 | Qt SQL, one connection per thread | Comes with Qt. Write-ahead mode lets one thread read while another saves | Storage and its tests depend on Qt |

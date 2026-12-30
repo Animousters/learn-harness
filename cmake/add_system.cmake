@@ -22,6 +22,16 @@ function(add_system name)
   strict_code(${name})
 endfunction()
 
+# add_system_test(<system> <test>) builds tests/<test>.cpp, a Qt Test class, and
+# runs it as "<system>.<test>".
+function(add_system_test system test)
+  add_executable(${test} tests/${test}.cpp)
+  target_link_libraries(${test} PRIVATE ${system} Qt6::Test)
+  set_target_properties(${test} PROPERTIES AUTOMOC ON)
+  strict_code(${test})
+  add_test(NAME ${system}.${test} COMMAND ${test})
+endfunction()
+
 # Warnings as errors, for our own code only, never for downloaded libraries.
 function(strict_code target)
   target_compile_options(${target} PRIVATE -Wall -Wextra -Wpedantic -Wconversion -Wshadow)
