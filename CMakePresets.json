@@ -1,0 +1,25 @@
+{
+  "version": 6,
+  "configurePresets": [
+    {
+      "name": "dev",
+      "generator": "Ninja",
+      "binaryDir": "${sourceDir}/build/dev",
+      "cacheVariables": { "CMAKE_BUILD_TYPE": "Debug" }
+    },
+    {
+      "name": "lint",
+      "inherits": "dev",
+      "binaryDir": "${sourceDir}/build/lint",
+      "cacheVariables": { "CMAKE_CXX_COMPILER": "clang++", "CLANG_TIDY": "ON" }
+    }
+  ],
+  "buildPresets": [
+    { "name": "dev", "configurePreset": "dev" },
+    { "name": "lint", "configurePreset": "lint" }
+  ],
+  "testPresets": [
+    { "name": "dev", "configurePreset": "dev", "output": { "outputOnFailure": true } },
+    { "name": "lint", "configurePreset": "lint", "output": { "outputOnFailure": true } }
+  ]
+}

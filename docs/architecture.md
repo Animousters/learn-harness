@@ -11,11 +11,13 @@ Status: stage 1 is under way. Library facts were checked on 2026-12-29. [Unprove
 The helper never calls a model, opens a database or picks what happens next. It takes a request, returns a result, and can be stopped and restarted at any time.
 
 ```
-CMakeLists.txt, cmake/CPM.cmake
+CMakeLists.txt, CMakePresets.json
+cmake/           add_system, which makes each system's library, and CPM.cmake
 src/<system>/     one CMake library per system, with its own include folder and tests
 helper/           Python project managed by uv
   readers/  math/  sandbox/
   records/        generated from the C++ records, never edited
+tests/            checks on the build itself, such as forbidden links
 docs/
 ```
 

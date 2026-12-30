@@ -1,0 +1,14 @@
+Checks: >
+  -*,
+  bugprone-*,
+  -bugprone-easily-swappable-parameters,
+  clang-analyzer-*,
+  cppcoreguidelines-init-variables,
+  cppcoreguidelines-slicing,
+  misc-const-correctness,
+  misc-include-cleaner,
+  modernize-use-nodiscard,
+  modernize-use-override,
+  performance-*
+WarningsAsErrors: '*'
+HeaderFilterRegex: '/(src|tests)/'

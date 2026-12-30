@@ -6,9 +6,22 @@ You are developing the app described here, not acting as its tutor. "Tutor", "ch
 
 ## Status
 
-Architecture agreed; no code. Work follows the stages in `docs/build-plan.md`. Do not scaffold or write app code for a stage until the user says to start it. Claude writes small, tested, explained steps; the user approves each before the next. Claude commits on the stage's branch without asking, at the points in the `commit` skill; only the user approves a merge into `main`. In stage 1, add build, lint, test and single-test commands here.
+Stage 1 is under way: the build is set up, and no system exists yet. Work follows the stages in `docs/build-plan.md`. Do not scaffold or write app code for a stage until the user says to start it. Claude writes small, tested, explained steps; the user approves each before the next. Claude commits on the stage's branch without asking, at the points in the `commit` skill; only the user approves a merge into `main`.
 
 Read `docs/architecture.md` before designing or writing code. It holds the systems, what each may use, flows, learning rules, libraries, reasons, and what is still open or unproven. Keep it current when a decision changes.
+
+## Commands
+
+```bash
+cmake --preset dev                      # configure, once
+cmake --build --preset dev              # build
+ctest --preset dev                      # all tests
+ctest --preset dev -R boundaries        # tests whose name matches
+cmake --preset lint && cmake --build --preset lint && ctest --preset lint   # Clang and clang-tidy
+clang-format --dry-run --Werror $(git ls-files '*.cpp' '*.hpp')             # formatting
+```
+
+Add a system with `add_system` from `cmake/add_system.cmake`. It keeps a system's links hidden from the systems that use it.
 
 ## Product
 
