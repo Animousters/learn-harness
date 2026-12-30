@@ -6,7 +6,7 @@ You are developing the app described here, not acting as its tutor. "Tutor", "ch
 
 ## Status
 
-Architecture agreed; no code. Work follows the stages in `docs/build-plan.md`. Do not scaffold or write app code for a stage until the user says to start it. Claude writes small, tested, explained steps; the user approves each before the next, and before any commit. In stage 1, add build, lint, test and single-test commands here.
+Architecture agreed; no code. Work follows the stages in `docs/build-plan.md`. Do not scaffold or write app code for a stage until the user says to start it. Claude writes small, tested, explained steps; the user approves each before the next. Claude commits on the stage's branch without asking, at the points in the `commit` skill; only the user approves a merge into `main`. In stage 1, add build, lint, test and single-test commands here.
 
 Read `docs/architecture.md` before designing or writing code. It holds the systems, what each may use, flows, learning rules, libraries, reasons, and what is still open or unproven. Keep it current when a decision changes.
 
