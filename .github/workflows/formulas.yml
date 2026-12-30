@@ -21,13 +21,17 @@ jobs:
           rm -r res/greek res/cyrillic
       - run: cmake -S formulas -B b -G Ninja -DCMAKE_BUILD_TYPE=Release -DMT=$PWD/microtex
       - run: cmake --build b
-      - name: Draw
+      - name: Draw, with fonts from a full path and built in
         run: |
-          for t in generic linalg more bad; do ./b/draw formulas/$t.txt mac-$t.png microtex/res; done
-          for t in deep_braces deep_frac deep_left deep_sqrt self_macro; do
-            ./b/draw formulas/h-$t.txt /dev/null microtex/res 2>&1 | head -1 | cut -c1-100
-            echo "$t exit ${PIPESTATUS[0]}"
+          for t in generic linalg more; do
+            ./b/draw formulas/$t.txt mac-path-$t.png "$PWD/microtex/res" 2>&1 | tee -a log.txt
+            ./b/draw formulas/$t.txt mac-bundled-$t.png bundled 2>&1 | tee -a log.txt
           done
+          ./b/draw formulas/bad.txt mac-bundled-bad.png bundled
+          for t in deep_braces deep_frac deep_left deep_sqrt self_macro; do
+            ./b/draw formulas/h-$t.txt /dev/null bundled 2>&1 | cut -c1-100; echo "$t exit ${PIPESTATUS[0]}"
+          done
+          if grep "failed to load font" log.txt; then exit 1; fi
       - uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
         with:
           name: formulas

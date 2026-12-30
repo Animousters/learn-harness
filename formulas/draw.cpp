@@ -3,7 +3,7 @@
 #include "platform/qt/graphic_qt.h"
 #include <memory>
 int main(int c, char** v) {
-  QApplication a(c, v); tex::LaTeX::init(v[3]);
+  QApplication a(c, v); if (QString(v[3]) == "bundled") tex::LaTeX::initBundled(); else tex::LaTeX::init(v[3]);
   QFile f(v[1]); if (!f.open(QIODevice::ReadOnly)) return 2;
   const QStringList L = QString::fromUtf8(f.readAll()).split('\n', Qt::SkipEmptyParts);
   bool dark = c > 4 && QString(v[4]) == "dark"; double dpr = c > 5 ? atof(v[5]) : 2; float px = 20;
