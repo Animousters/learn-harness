@@ -2,7 +2,7 @@
 
 How the app is divided and what it is built with. Product requirements are in [CLAUDE.md](../CLAUDE.md); the order of work is in [build-plan.md](build-plan.md).
 
-Status: agreed on paper, nothing built. Library facts were checked on 2026-12-29. [Unproven](#unproven) lists what must be tested before relying on it.
+Status: stage 1 is under way. Library facts were checked on 2026-12-29. [Unproven](#unproven) lists what must be tested before relying on it.
 
 ## The language split
 
@@ -66,7 +66,7 @@ What the table guarantees:
 - `exams` can't use `tutor`, so "no AI help" doesn't depend on a setting.
 - Only `checker` can open solutions. `author` hands them over and can't read them back; `tutor` never can.
 - `session` passes things between systems and decides nothing itself.
-- Only `window` uses Qt's widgets and drawing. `storage` and `solutions` use Qt SQL. `gateway` and `helper_link` use Qt only to run programs.
+- Only `window` uses Qt's widgets and drawing. It also holds MicroTeX, behind one class, so the formula library can be replaced without touching anything else. `storage` and `solutions` use Qt SQL. `gateway` and `helper_link` use Qt only to run programs.
 
 ## Flows
 
@@ -163,9 +163,11 @@ All numbers are starting guesses. They live in one settings record so they can c
 |---|---|---|
 | New codebase, not a LearnHarness fork | Its chat-based context is what this app replaces; its AGPL license would carry over | Interface and import are built from nothing |
 | C++20 and Qt 6 Widgets | Formulas and graphs draw natively, types are checked at compile time, lighter window | More code and slower changes than Python. All Python was the simpler option and the recommendation |
+| Formulas by MicroTeX, graphs by Qt's painter | MicroTeX drew all 29 test formulas, including the row-reduction arrows JKQTPlotter can't, and needs only Qt. Simple graphs are little code | MicroTeX will probably get few fixes, and we write the graph code. See [Watching](#watching) |
 | Python helper, separate process | SymPy and the LaTeX reader have no good C++ equivalent. A stuck calculation or broken file can be stopped without harming the app | Two languages, two builds, two test setups |
 | JSON lines over standard input/output | Simple, same on both systems, easy to log and test | Page images must be passed as files |
 | Records defined once, in C++ | A second hand-written copy would drift | A generation step in the build |
+| Our own converter from JSON to the Python records | Plain dataclasses can't check JSON, and the job is small | We maintain it |
 | One library per system | Boundaries are enforced by the build, not by discipline | More build files |
 | Qt SQL, one connection per thread | Comes with Qt. Write-ahead mode lets one thread read while another saves | Storage and its tests depend on Qt |
 | Solutions in a separate database | A leak needs a deliberate change, and an exported record can't contain answers | Two files to back up |
@@ -187,8 +189,8 @@ All numbers are starting guesses. They live in one settings record so they can c
 | Part | Library | License | Why it stays |
 |---|---|---|---|
 | Window, storage, programs | Qt 6 | LGPL | The app framework |
-| Formulas and graphs | JKQTPlotter with JKQTMathText | LGPL | Native LaTeX drawing, including matrices, `cases` and `aligned` |
-| Records | reflect-cpp | MIT | Validation and JSON schemas from one definition. Not yet 1.0, so pinned |
+| Formulas | MicroTeX, [Telegram's fork](https://github.com/desktop-app/MicroTeX), at commit `590959dfeac364f1d6f85105a0959cc415c59890` | MIT; fonts OFL, Knuth and dsrom | Draws LaTeX notation with Qt's painter, with no LaTeX installed. The fork refuses extreme formulas that crash or hang the original. It has no releases, so it is pinned to a commit |
+| Records | reflect-cpp | MIT | Validation and JSON schemas from one definition. Not yet 1.0, so pinned to v0.27.1 |
 | Exact math | `sympy` (needs `mpmath`) | BSD | Symbols, calculus and exact matrices |
 | Reading typed LaTeX | `latex2sympy2` 2.0 (needs `antlr4-python3-runtime`) | MIT | Widest notation found, including lists and sets |
 | PDF | `pypdfium2` | BSD/Apache | Text, positions and page images |
@@ -199,7 +201,7 @@ All numbers are starting guesses. They live in one settings record so they can c
 - **Getting libraries:** CPM.cmake at pinned versions for C++, `uv` for Python, Qt from the system.
 - **Development only:** Qt Test, `clang-format`, `clang-tidy`, `pytest`, `ruff`, `pyright`, `datamodel-code-generator`.
 - **Later:** QtKeychain (BSD), when there is an API key to store.
-- **Avoided for licensing:** sqlite_orm, PyMuPDF, EbookLib, Pandoc, SageMath, Qt Charts.
+- **Avoided for licensing:** sqlite_orm, PyMuPDF, EbookLib, Pandoc, SageMath, Qt Charts and Qt Graphs. Also the fonts in MicroTeX's `res/greek` and `res/cyrillic`, which are GPL: leave them out. Formulas draw the same without them, Greek letters included.
 - **Avoided for size:** Qt PDF (on Arch it comes with the browser engine), `trafilatura`, `python-docx`, `python-pptx`, `pydantic`.
 
 ## Proposed, not yet decided
@@ -226,20 +228,31 @@ Confirm each with the user in the stage that needs it.
 - PowerPoint equations. No reader was found.
 - How to package the app with Python inside it. Signing a bundled Python on macOS has caused others trouble.
 
+## Watching
+
+Check these when a stage starts.
+
+- **JKQTPlotter.** It draws formulas and graphs in one LGPL library. On 2026-12-29 its good version, v5, was still a beta (v5.0.0-beta2), and the stable v4.0.3 mangled augmented matrices and nth roots. Reconsider it when v5 is released as stable. To replace MicroTeX it should also draw `\xrightarrow`, `\underbrace` and `smallmatrix`, and survive very deeply nested input.
+
+  ```bash
+  gh api repos/jkriege2/JKQtPlotter/releases/latest --jq '.tag_name + " " + .published_at'
+  ```
+
 ## Unproven
 
 | Claim | Tested in stage |
 |---|---|
-| JKQTMathText draws the formulas the course uses, clearly, on both systems | 1 |
-| reflect-cpp and JKQTPlotter build on a Mac. Homebrew has neither | 1 |
-| The schema step produces correct Python dataclasses, and C++ rejects a bad value coming back | 1 |
+| MicroTeX draws the formulas the course uses, clearly, on both systems. Passed on Linux in throwaway code; a Mac is left | 1 |
+| reflect-cpp and MicroTeX build on a Mac | 1 |
+| The schema step produces correct Python dataclasses, and C++ rejects a bad value coming back. Passed on Linux in throwaway code | 1 |
 | `latex2sympy2` reads the answers a learner really types | 4 |
 | SymPy loads inside the sandbox. It needs `ctypes`, which that Python reportedly lacks | 4 |
 | Token overhead of `claude` with our own prompt, no tools and no connectors is acceptable | 5 |
 
 ## Known risks
 
+- **A clean drawing doesn't mean the LaTeX was right.** MicroTeX quietly finishes some unfinished input: `\frac{1}{2` draws as a half. Typed answers still need the helper's check.
 - **Claude Code on a subscription.** Anthropic's docs say `--bare` will become the default for `claude -p` in a future release, and it ignores subscription logins. The API key route is the fallback.
-- **Sharing the app.** Anthropic's terms require the Commercial Terms for running Claude Code inside a product, and each user must use their own login or key. Link Qt and JKQTPlotter as separate library files to meet the LGPL. Review both before sharing.
+- **Sharing the app.** Anthropic's terms require the Commercial Terms for running Claude Code inside a product, and each user must use their own login or key. Link Qt as separate library files to meet the LGPL. Review both before sharing.
 - **Backups share a disk with the data.** They cover a damaged or deleted database, not a dead disk.
 - **Our own file readers.** Unusual files will need fixes. Each reader is separate, so a library can replace one alone.

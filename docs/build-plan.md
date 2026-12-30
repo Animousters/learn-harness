@@ -2,7 +2,7 @@
 
 Inside out: finish the parts everything else depends on first. Systems and flows are described in [architecture.md](architecture.md).
 
-Current stage: none started. **A stage starts only when the user says so.**
+Current stage: 1, on branch `stage-1`. **A stage starts only when the user says so.**
 
 | Stage | Builds | Done when |
 |---|---|---|
@@ -20,7 +20,7 @@ Current stage: none started. **A stage starts only when the user says so.**
 
 Claude writes, the user reviews.
 
-1. The user says to start. Claude confirms any item under "Proposed, not yet decided" that the stage needs, lists the steps, then makes the stage's branch.
+1. The user says to start. Claude checks the libraries under "Watching" in `docs/architecture.md`, confirms any item under "Proposed, not yet decided" that the stage needs, lists the steps, then makes the stage's branch.
 2. Claude writes one small step with tests, and explains what it does and why.
 3. Claude commits each finished, tested change on the stage's branch without asking.
 4. The user reviews and approves the step before the next one. Fixes become new commits.
@@ -32,13 +32,13 @@ Each stage has one branch, such as `stage-2`. Stages 4 and 6 also use a branch p
 
 Nothing is usable until stage 8, so problems with how studying feels show up late. Two things soften that:
 
-- Formula drawing is tested in stage 1, because it was a main reason to choose C++. If it fails, revisit that choice before building on it.
+- Formula drawing is tested in stage 1, because it was a main reason to choose C++. It passed on Linux with MicroTeX; a Mac is still to be tested.
 - Proposed: sketch the main screens on paper before stage 7.
 
 ## Needed from the user
 
 | Before stage | What |
 |---|---|
-| 1 | A few formulas from real coursework, and access to a Mac to build on |
+| 1 | Access to a Mac to build on |
 | 4 | 30-50 answers as they would really be typed |
 | 6 | The location of the 18.06SC files, and help grading the labeled examples |
