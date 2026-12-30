@@ -1,0 +1,5 @@
+f'(x) = \lim_{h \to 0} \frac{f(x + h) - f(x)}{h}
+\cos^2 \pi t + \sin^2 \pi t = 1 \neq 0
+\vec{a} \cdot \vec{b} = \tau + \omega \Delta
+\sqrt[3]{\left| \frac{p}{q} \right|} \xrightarrow[k \to \infty]{} \begin{cases} 1 & \text{if } p = q \\ 0 & \text{if } p \neq q \end{cases}
+\sum_{k=1}^{\infty} \frac{(-1)^k}{(2k)!}

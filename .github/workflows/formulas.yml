@@ -1,0 +1,34 @@
+name: Formulas (throwaway)
+on:
+  push:
+    branches: [mac-formulas]
+permissions:
+  contents: read
+jobs:
+  draw:
+    runs-on: macos-15
+    timeout-minutes: 30
+    env:
+      QT_QPA_PLATFORM: offscreen
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+      - run: brew install cmake ninja qtbase
+      - name: Fetch MicroTeX at the pinned commit, without the GPL fonts
+        run: |
+          git init -q microtex && cd microtex
+          git fetch -q --depth 1 https://github.com/desktop-app/MicroTeX.git 590959dfeac364f1d6f85105a0959cc415c59890
+          git checkout -q FETCH_HEAD
+          rm -r res/greek res/cyrillic
+      - run: cmake -S formulas -B b -G Ninja -DCMAKE_BUILD_TYPE=Release -DMT=$PWD/microtex
+      - run: cmake --build b
+      - name: Draw
+        run: |
+          for t in generic linalg more bad; do ./b/draw formulas/$t.txt mac-$t.png microtex/res; done
+          for t in deep_braces deep_frac deep_left deep_sqrt self_macro; do
+            ./b/draw formulas/h-$t.txt /dev/null microtex/res 2>&1 | head -1 | cut -c1-100
+            echo "$t exit ${PIPESTATUS[0]}"
+          done
+      - uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
+        with:
+          name: formulas
+          path: mac-*.png

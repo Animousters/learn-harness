@@ -1,0 +1,12 @@
+A \xrightarrow{R_2 - 3R_1} U
+\underbrace{x_p}_{\text{particular}}
+\color{red}{x} + \textcolor{blue}{y}
+\boxed{x = 3}
+\cancel{x}
+\mathcal{L}\{f\} = \int_0^\infty e^{-st} f(t)\,dt
+\begin{align} a &= b \\ c &= d \end{align}
+\text{Let } v \in \mathbb{R}^3 \text{ be a unit vector.}
+\binom{n}{k} \equiv 0 \pmod{p}
+\forall \epsilon > 0\ \exists \delta > 0 : |x-a| < \delta \implies |f(x)-L| < \epsilon
+\mathrm{H_2O} \rightleftharpoons \mathrm{H^+} + \mathrm{OH^-}
+\oint_C \mathbf{F} \cdot d\mathbf{r} = \iint_S (\nabla \times \mathbf{F}) \cdot d\mathbf{S}

@@ -1,0 +1,1 @@
+\newcommand{\a}{\a\a}\a

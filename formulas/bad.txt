@@ -1,0 +1,9 @@
+\frac{1}{2
+\begin{bmatrix} 1 & 2 \\ 3
+\foo{x} + 1
+x^{2}^{3}
+\left( \frac{1}{2}
+}
+a & b
+\sqrt[3]{x
+\begin{nosuch} 1 \end{nosuch}
